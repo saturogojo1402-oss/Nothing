@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chemistry Class XII · CBSE 2025–26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* ---- Palette (dark navy / lab-glass) ---- */
+    --bg:            #070B10;
+    --bg-deep:       #05090D;
+    --sidebar:       #0C141D;
+    --surface:       #101A24;
+    --surface-2:     #0D1620;
+    --border:        rgba(174,201,224,0.10);
+    --border-strong: rgba(174,201,224,0.18);
+
+    --cyan:    #22D3EE;
+    --cyan-dim:rgba(34,211,238,0.14);
+    --blue:    #3B82F6;
+    --blue-dim:rgba(59,130,246,0.14);
+    --purple:  #A78BFA;
+    --purple-dim: rgba(167,139,250,0.14);
+    --yellow:  #FBBF24;
+    --yellow-dim: rgba(251,191,36,0.12);
+    --green:   #34D399;
+    --green-dim: rgba(52,211,153,0.14);
+    --orange:  #FB923C;
+    --orange-dim: rgba(251,146,60,0.13);
+    --red:     #F87171;
+    --red-dim: rgba(248,113,113,0.13);
+
+    --text-hi:   #EAF1F7;
+    --text-mid:  #9FADBC;
+    --text-low:  #5E6A78;
+
+    --radius-s: 8px;
+    --radius-m: 10px;
+    --radius-l: 14px;
+
+    --font-display: 'Fraunces', Georgia, serif;
+    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --sidebar-w: 272px;
+  }
+
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; }
+  body{
+    background: radial-gradient(1200px 800px at 85% -10%, rgba(59,130,246,0.07), transparent 60%),
+                radial-gradient(900px 700px at -10% 110%, rgba(34,211,238,0.05), transparent 55%),
+                var(--bg);
+    color: var(--text-hi);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+  }
+  ::selection{ background: var(--cyan-dim); color: var(--text-hi); }
+
+  a{ color: inherit; }
+  button{ font-family: inherit; cursor:pointer; }
+
+  :focus-visible{
+    outline: 2px solid var(--cyan);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  }
+
+  /* ================= APP SHELL ================= */
+  .app{
+    display:flex;
+    min-height:100vh;
+  }
+
+  /* ---------------- SIDEBAR ---------------- */
+  .sidebar{
+    width: var(--sidebar-w);
+    flex-shrink:0;
+    background: linear-gradient(180deg, var(--sidebar), var(--bg-deep) 140%);
+    border-right: 1px solid var(--border);
+    padding: 22px 16px 24px;
+    position: sticky;
+    top:0;
+    height:100vh;
+    overflow-y:auto;
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+    z-index: 40;
+  }
+  .sidebar::-webkit-scrollbar{ width:6px; }
+  .sidebar::-webkit-scrollbar-thumb{ background: var(--border-strong); border-radius:4px; }
+
+  .brand{ padding: 4px 6px 2px; }
+  .brand-name{
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 600;
+    display:flex; align-items:center; gap:8px;
+    letter-spacing: 0.01em;
+  }
+  .brand-sub{
+    margin-top:5px;
+    font-size:11.5px;
+    color: var(--text-mid);
+    letter-spacing: 0.03em;
+    font-family: var(--font-mono);
+  }
+
+  .progress-block{ padding: 12px 12px 14px; background: var(--surface-2); border:1px solid var(--border); border-radius: var(--radius-m); }
+  .progress-row{ display:flex; align-items:baseline; justify-content:space-between; margin-bottom:9px; }
+  .progress-label{ font-size:11px; text-transform:uppercase; letter-spacing:0.09em; color: var(--text-mid); font-weight:600; }
+  .progress-xp{ font-family: var(--font-mono); font-size:13px; color: var(--yellow); font-weight:600; }
+  /* signature element: graduated-cylinder liquid progress bar */
+  .cylinder{
+    position:relative;
+    height:10px;
+    border-radius: 999px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 10%);
+    background-color: rgba(255,255,255,0.04);
+    border: 1px solid var(--border-strong);
+    overflow:hidden;
+  }
+  .cylinder-fill{
+    position:absolute; inset:0; width: 0%;
+    background: linear-gradient(90deg, var(--cyan), var(--green));
+    box-shadow: 0 0 12px rgba(34,211,238,0.45);
+    transition: width 700ms cubic-bezier(.4,0,.2,1);
+    border-radius: 999px;
+  }
+  .cylinder-fill::after{
+    content:''; position:absolute; inset:0;
+    background-image: radial-gradient(circle at 20% 40%, rgba(255,255,255,0.5) 0 1.5px, transparent 2px),
+                       radial-gradient(circle at 55% 65%, rgba(255,255,255,0.4) 0 1px, transparent 2px),
+                       radial-gradient(circle at 80% 35%, rgba(255,255,255,0.45) 0 1px, transparent 2px);
+    opacity:0.8;
+  }
+
+  .nav-section{ margin-top: 2px; }
+  .nav-heading{
+    font-size:10.5px; font-weight:700; letter-spacing:0.12em; color: var(--text-low);
+    padding: 0 10px; margin: 4px 0 8px;
+  }
+  .nav-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+  .nav-item{
+    display:flex; align-items:center; gap:9px;
+    padding: 8px 10px; border-radius: var(--radius-s);
+    background: transparent; border:1px solid transparent;
+    color: var(--text-mid); font-size:13px; font-weight:500;
+    width:100%; text-align:left;
+  }
+  .nav-item .ic{ font-size:15px; width:18px; text-align:center; flex-shrink:0; }
+  .nav-item .lbl{ flex:1; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .nav-item .badge{
+    font-family: var(--font-mono); font-size:10px; color: var(--text-low);
+    background: rgba(255,255,255,0.04); border:1px solid var(--border);
+    padding: 2px 5px; border-radius:5px; flex-shrink:0;
+  }
+  .nav-item .dot{ width:6px; height:6px; border-radius:50%; background: var(--green); flex-shrink:0; box-shadow:0 0 6px var(--green); }
+  .nav-item:hover{ background: rgba(255,255,255,0.035); color: var(--text-hi); }
+  .nav-item.active{
+    background: linear-gradient(90deg, var(--cyan-dim), transparent);
+    border-color: var(--border-cyan, rgba(34,211,238,0.3));
+    color: var(--text-hi);
+  }
+  .nav-item.active .ic{ filter: drop-shadow(0 0 4px rgba(34,211,238,0.5)); }
+
+  /* ---------------- MAIN ---------------- */
+  .main{ flex:1; min-width:0; display:flex; flex-direction:column; }
+
+  .topbar{
+    position: sticky; top:0; z-index:30;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 14px 30px;
+    background: rgba(7,11,16,0.82);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-title{ font-family: var(--font-display); font-size:17px; font-weight:600; display:flex; align-items:center; gap:9px; }
+  .hamburger{ display:none; background:transparent; border:1px solid var(--border); color:var(--text-hi); border-radius:8px; padding:6px 9px; margin-right:10px; font-size:15px; }
+  .topbar-stats{ display:flex; align-items:center; gap:8px; }
+  .stat-pill{
+    display:flex; align-items:center; gap:6px;
+    font-family: var(--font-mono); font-size:12px; font-weight:600;
+    padding: 6px 11px; border-radius:999px;
+    background: var(--surface-2); border:1px solid var(--border);
+    color: var(--text-hi);
+  }
+  .stat-pill.xp{ color: var(--yellow); border-color: rgba(251,191,36,0.28); }
+  .stat-pill.streak{ color: var(--orange); border-color: rgba(251,146,60,0.28); }
+  .stat-pill.units{ color: var(--cyan); border-color: rgba(34,211,238,0.28); }
+
+  .content{ padding: 26px 30px 70px; max-width: 1180px; width:100%; margin:0 auto; }
+
+  .back-btn{
+    display:inline-flex; align-items:center; gap:6px;
+    background: transparent; border: 1px solid rgba(34,211,238,0.4);
+    color: var(--cyan); font-size:12.5px; font-weight:600;
+    padding: 7px 13px; border-radius: 999px; margin-bottom:20px;
+    transition: background 150ms;
+  }
+  .back-btn:hover{ background: var(--cyan-dim); }
+
+  .unit-hero{ margin-bottom: 28px; }
+  .unit-hero h1{
+    font-family: var(--font-display); font-weight:600;
+    font-size: clamp(24px, 3.4vw, 34px);
+    margin: 0 0 10px; display:flex; align-items:center; gap:12px;
+    letter-spacing: -0.01em;
+  }
+  .unit-hero .subtitle{ color: var(--text-mid); font-size:13.5px; line-height:1.7; max-width: 820px; }
+  .unit-meta{ display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+  .meta-chip{
+    font-family: var(--font-mono); font-size:11px; font-weight:600;
+    padding: 5px 10px; border-radius:999px; border:1px solid var(--border-strong);
+    color: var(--text-mid); background: var(--surface-2);
+  }
+  .meta-chip.marks{ color: var(--purple); border-color: rgba(167,139,250,0.35); }
+
+  .section{ margin: 34px 0; }
+  .section-heading{
+    font-family: var(--font-display); font-weight:600; font-size:19px;
+    color: var(--cyan);
+    display:flex; align-items:center; gap:9px;
+    margin: 0 0 14px;
+    padding-bottom:10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cards-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr)); gap:14px; }
+  .card{
+    background: var(--surface); border:1px solid var(--border);
+    border-radius: var(--radius-l); padding:16px 16px 15px;
+    display:flex; flex-direction:column; gap:9px;
+    transition: border-color 160ms, transform 160ms;
+  }
+  .card:hover{ border-color: var(--border-strong); transform: translateY(-1px); }
+  .card-title{ font-weight:700; font-size:14px; color: var(--text-hi); display:flex; align-items:center; gap:7px; }
+  .card-title .swatch{ width:7px; height:7px; border-radius:2px; background: var(--blue); flex-shrink:0; }
+  .formula-plate{
+    font-family: var(--font-mono); font-size:13px; font-weight:600;
+    color: var(--yellow); background: var(--yellow-dim);
+    border: 1px dashed rgba(251,191,36,0.4);
+    border-radius: 7px; padding: 9px 11px; line-height:1.5;
+    position:relative;
+  }
+  .formula-plate::before{
+    content:''; position:absolute; left:-1px; top:8px; bottom:8px; width:3px;
+    background: var(--yellow); border-radius:2px; opacity:0.6;
+  }
+  .card-example{ font-size:12px; color: var(--text-mid); line-height:1.55; }
+  .card-example b, .card-example strong{ color: var(--text-hi); }
+  .card-points{ margin:0; padding-left:18px; font-size:12.5px; color: var(--text-mid); line-height:1.75; }
+  .card-points li::marker{ color: var(--blue); }
+
+  .info-block{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-l); padding:18px 20px; }
+  .info-group{ margin-bottom:16px; }
+  .info-group:last-child{ margin-bottom:0; }
+  .info-group-title{ font-weight:700; font-size:13.5px; color: var(--purple); margin-bottom:8px; }
+  .info-group ul{ margin:0; padding-left:19px; font-size:13px; color: var(--text-mid); line-height:1.85; }
+  .info-group ul li::marker{ color: var(--purple); }
+  .info-group ul li b{ color:var(--text-hi); }
+
+  .callout{
+    margin-top:16px; display:flex; gap:11px; align-items:flex-start;
+    padding: 13px 15px; border-radius: var(--radius-m);
+    font-size: 12.5px; line-height:1.6;
+  }
+  .callout .icon{ font-size:16px; flex-shrink:0; }
+  .callout.orange{ background: var(--orange-dim); border:1px solid rgba(251,146,60,0.35); color:#FFD9B8; }
+  .callout.red{ background: var(--red-dim); border:1px solid rgba(248,113,113,0.35); color:#FFC9C9; }
+  .callout b{ color:#fff; }
+
+  .indicators{ display:flex; gap:12px; margin-top:14px; flex-wrap:wrap; }
+  .indicator{
+    flex:1; min-width:220px; padding:12px 14px; border-radius: var(--radius-m);
+    border:1px solid var(--border); background: var(--surface-2);
+    display:flex; flex-direction:column; gap:4px;
+  }
+  .indicator .lab{ font-weight:700; font-size:12.5px; display:flex; align-items:center; gap:7px; }
+  .indicator .arrow{ font-family: var(--font-mono); font-size:12px; color: var(--text-mid); }
+  .indicator.pos .lab{ color: var(--green); }
+  .indicator.neg .lab{ color: var(--red); }
+
+  .compare{ display:grid; grid-template-columns: 1fr 1fr; gap:14px; }
+  @media (max-width:640px){ .compare{ grid-template-columns:1fr; } }
+  .compare-col{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-l); padding:16px 17px; }
+  .compare-col .ctitle{ font-weight:700; font-size:13.5px; margin-bottom:9px; display:flex; align-items:center; gap:7px; }
+  .compare-col.a .ctitle{ color: var(--cyan); }
+  .compare-col.b .ctitle{ color: var(--orange); }
+  .compare-col ul{ margin:0; padding-left:18px; font-size:12.5px; color: var(--text-mid); line-height:1.8; }
+  .compare-note{ margin-top:12px; font-size:12px; color: var(--text-mid); text-align:center; }
+
+  .formula-sheet{
+    background: linear-gradient(160deg, var(--surface-2), var(--bg-deep));
+    border: 1px solid var(--border-strong); border-radius: var(--radius-l);
+    padding: 20px 22px; position:relative; overflow:hidden;
+  }
+  .formula-sheet::before{
+    content:'⚗️'; position:absolute; right:14px; top:8px; font-size:70px; opacity:0.05; filter:blur(0.3px);
+  }
+  .formula-sheet-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(210px,1fr)); gap:11px; position:relative; }
+  .fs-item{
+    font-family: var(--font-mono); font-size:13px; font-weight:600; color: var(--yellow);
+    background: rgba(251,191,36,0.06); border:1px solid rgba(251,191,36,0.22);
+    border-radius:7px; padding:9px 11px;
+  }
+  .fs-item .meaning{ display:block; margin-top:4px; font-family: var(--font-body); font-weight:500; font-size:10.5px; color: var(--text-mid); }
+
+  .qgrid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap:11px; }
+  .qcard{
+    background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-m);
+    padding: 12px 14px; display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color: var(--text-hi); line-height:1.55;
+  }
+  .qnum{ font-family: var(--font-mono); color: var(--text-low); font-size:11px; flex-shrink:0; padding-top:1px; }
+  .qtext{ flex:1; }
+  .qlevel{ font-size:9.5px; font-weight:700; letter-spacing:0.05em; padding:2px 7px; border-radius:999px; flex-shrink:0; margin-top:1px; }
+  .qlevel.Easy{ color: var(--green); background: var(--green-dim); }
+  .qlevel.Medium{ color: var(--yellow); background: var(--yellow-dim); }
+  .qlevel.Hard{ color: var(--red); background: var(--red-dim); }
+
+  hr.sep{ border:none; border-top:1px solid var(--border); margin: 30px 0; }
+
+  /* ---------------- HOME / DASHBOARD ---------------- */
+  .hero{
+    background: linear-gradient(135deg, rgba(34,211,238,0.08), rgba(167,139,250,0.05) 55%, transparent);
+    border: 1px solid var(--border); border-radius: var(--radius-l);
+    padding: 28px 30px; margin-bottom: 26px; position:relative; overflow:hidden;
+  }
+  .hero-kicker{ font-family: var(--font-mono); font-size:11.5px; letter-spacing:0.1em; color: var(--cyan); text-transform:uppercase; }
+  .hero h1{ font-family: var(--font-display); font-size: clamp(26px,4vw,38px); margin: 8px 0 8px; font-weight:600; }
+  .hero p{ color: var(--text-mid); font-size:13.5px; max-width:560px; line-height:1.7; margin:0; }
+
+  .stat-row{ display:grid; grid-template-columns: repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin: 22px 0 30px; }
+  .stat-card{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-m); padding:14px 16px; }
+  .stat-card .n{ font-family: var(--font-display); font-size:26px; font-weight:600; }
+  .stat-card .l{ font-size:11px; color: var(--text-mid); margin-top:2px; letter-spacing:0.03em; }
+  .stat-card.cyan .n{ color: var(--cyan); } .stat-card.purple .n{ color: var(--purple); }
+  .stat-card.yellow .n{ color: var(--yellow); } .stat-card.green .n{ color: var(--green); }
+
+  .unit-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(255px,1fr)); gap:14px; }
+  .unit-card{
+    text-align:left; background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-l);
+    padding:17px 18px; display:flex; flex-direction:column; gap:10px; position:relative; overflow:hidden;
+  }
+  .unit-card:hover{ border-color: var(--border-strong); transform: translateY(-2px); box-shadow: 0 10px 24px -14px rgba(34,211,238,0.25); }
+  .unit-card-top{ display:flex; align-items:flex-start; justify-content:space-between; gap:8px; }
+  .unit-card-icon{ font-size:22px; }
+  .unit-card-name{ font-family: var(--font-display); font-weight:600; font-size:15px; margin-top:8px; line-height:1.3; }
+  .unit-card-badges{ display:flex; gap:6px; flex-wrap:wrap; }
+  .unit-progress-bar{ height:5px; border-radius:999px; background: rgba(255,255,255,0.06); overflow:hidden; margin-top:2px; }
+  .unit-progress-fill{ height:100%; background: linear-gradient(90deg,var(--cyan),var(--green)); border-radius:999px; }
+  .unit-card-foot{ display:flex; align-items:center; justify-content:space-between; font-size:11px; color: var(--text-low); margin-top:2px; }
+  .done-check{ color: var(--green); font-weight:700; }
+
+  .tool-grid{ display:grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap:14px; }
+  .tool-card{
+    background: var(--surface-2); border:1px solid var(--border); border-radius: var(--radius-l);
+    padding:16px; text-align:left; display:flex; flex-direction:column; gap:8px;
+  }
+  .tool-card:hover{ border-color: var(--purple); }
+  .tool-card .ic{ font-size:20px; }
+  .tool-card .nm{ font-weight:700; font-size:13.5px; }
+  .tool-card .dsc{ font-size:11px; color: var(--text-mid); line-height:1.5; }
+
+  .mark-btn{
+    align-self:flex-start; margin-top: 6px;
+    background: var(--green-dim); border:1px solid rgba(52,211,153,0.4); color: var(--green);
+    font-size:12px; font-weight:700; padding:8px 15px; border-radius:999px;
+  }
+  .mark-btn.done{ background: var(--surface-2); border-color: var(--border); color: var(--text-mid); }
+  .mark-btn:hover{ filter:brightness(1.15); }
+
+  /* ---------------- TOOLS ---------------- */
+  .tool-header{ margin-bottom:22px; }
+  .tool-header h1{ font-family: var(--font-display); font-size:26px; font-weight:600; display:flex; gap:10px; align-items:center; margin:0 0 8px; }
+  .tool-header p{ color: var(--text-mid); font-size:13px; margin:0; }
+
+  .filter-row{ display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
+  .filter-chip{
+    font-size:11.5px; font-weight:700; padding:6px 13px; border-radius:999px;
+    border:1px solid var(--border-strong); background: var(--surface-2); color: var(--text-mid);
+  }
+  .filter-chip.active{ background: var(--cyan-dim); border-color: rgba(34,211,238,0.5); color: var(--cyan); }
+
+  .unit-accordion{ display:flex; flex-direction:column; gap:10px; }
+  .acc-item{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-l); overflow:hidden; }
+  .acc-head{ width:100%; display:flex; align-items:center; justify-content:space-between; padding:13px 16px; background:transparent; border:none; color: var(--text-hi); font-weight:700; font-size:13.5px; }
+  .acc-head .chev{ color: var(--text-mid); transition: transform 200ms; }
+  .acc-item.open .chev{ transform: rotate(90deg); }
+  .acc-body{ display:none; padding: 0 16px 16px; }
+  .acc-item.open .acc-body{ display:block; }
+
+  /* flip cards (flash cards + reaction revision) */
+  .deck-wrap{ display:flex; flex-direction:column; align-items:center; gap:18px; }
+  .deck-stage{ perspective: 1200px; width:100%; max-width:480px; height:230px; }
+  .flip-card{ position:relative; width:100%; height:100%; text-align:left; transition: transform 500ms; transform-style:preserve-3d; cursor:pointer; }
+  .flip-card.flipped{ transform: rotateY(180deg); }
+  .flip-face{
+    position:absolute; inset:0; backface-visibility:hidden; border-radius: var(--radius-l);
+    border:1px solid var(--border-strong); padding:22px; display:flex; flex-direction:column; justify-content:center; gap:10px;
+  }
+  .flip-front{ background: linear-gradient(160deg, var(--surface), var(--surface-2)); }
+  .flip-back{ background: linear-gradient(160deg, rgba(167,139,250,0.10), var(--surface-2)); transform: rotateY(180deg); }
+  .flip-tag{ font-family: var(--font-mono); font-size:10px; color: var(--purple); letter-spacing:0.06em; }
+  .flip-main{ font-family: var(--font-mono); color: var(--yellow); font-size: clamp(15px,3vw,19px); font-weight:600; line-height:1.5; }
+  .flip-back .flip-main{ font-family: var(--font-body); color: var(--text-hi); font-size:14px; font-weight:600; }
+  .flip-hint{ font-size:10.5px; color: var(--text-low); margin-top:auto; }
+  .deck-controls{ display:flex; align-items:center; gap:14px; }
+  .deck-btn{ background: var(--surface-2); border:1px solid var(--border-strong); color: var(--text-hi); width:38px; height:38px; border-radius:50%; font-size:15px; }
+  .deck-btn:hover{ border-color: var(--cyan); color: var(--cyan); }
+  .deck-count{ font-family: var(--font-mono); font-size:12px; color: var(--text-mid); }
+  .deck-shuffle{ font-size:11.5px; font-weight:700; color: var(--purple); background: var(--purple-dim); border:1px solid rgba(167,139,250,0.4); padding:7px 14px; border-radius:999px; }
+
+  /* quiz */
+  .quiz-box{ max-width:640px; margin:0 auto; }
+  .quiz-progress{ display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; font-family: var(--font-mono); font-size:12px; color: var(--text-mid); }
+  .quiz-q{ background: var(--surface); border:1px solid var(--border); border-radius: var(--radius-l); padding:22px; }
+  .quiz-unit-tag{ font-family: var(--font-mono); font-size:10.5px; color: var(--purple); margin-bottom:10px; letter-spacing:0.05em; }
+  .quiz-question{ font-size:15.5px; font-weight:600; line-height:1.5; margin-bottom:18px; }
+  .quiz-opts{ display:flex; flex-direction:column; gap:9px; }
+  .quiz-opt{
+    text-align:left; padding:11px 14px; border-radius: var(--radius-m); border:1px solid var(--border-strong);
+    background: var(--surface-2); color: var(--text-hi); font-size:13px; display:flex; gap:10px; align-items:center;
+  }
+  .quiz-opt:hover{ border-color: var(--cyan); }
+  .quiz-opt .letter{ font-family: var(--font-mono); font-size:11px; color: var(--text-mid); width:16px; }
+  .quiz-opt.correct{ border-color: var(--green); background: var(--green-dim); }
+  .quiz-opt.wrong{ border-color: var(--red); background: var(--red-dim); }
+  .quiz-opt:disabled{ opacity:0.75; }
+  .quiz-explain{ margin-top:14px; font-size:12.5px; color: var(--text-mid); background: var(--surface-2); border:1px solid var(--border); padding:11px 13px; border-radius:9px; line-height:1.6; }
+  .quiz-next{ margin-top:16px; width:100%; background: var(--cyan-dim); border:1px solid rgba(34,211,238,0.45); color: var(--cyan); font-weight:700; padding:11px; border-radius: var(--radius-m); font-size:13px; }
+  .quiz-result{ text-align:center; padding: 40px 20px; }
+  .quiz-result .score{ font-family: var(--font-display); font-size:48px; color: var(--cyan); font-weight:600; }
+  .quiz-result p{ color: var(--text-mid); margin: 8px 0 22px; }
+  .quiz-restart{ background: var(--surface-2); border:1px solid var(--border-strong); color: var(--text-hi); padding:10px 22px; border-radius:999px; font-weight:700; font-size:13px; }
+
+  .empty-note{ text-align:center; padding:40px 20px; color: var(--text-mid); font-size:13px; }
+
+  /* ---------------- RESPONSIVE ---------------- */
+  @media (max-width: 900px){
+    .sidebar{ position:fixed; left:0; top:0; transform: translateX(-100%); transition: transform 220ms; box-shadow: 20px 0 40px rgba(0,0,0,0.4); }
+    .sidebar.open{ transform: translateX(0); }
+    .hamburger{ display:inline-block; }
+    .content{ padding: 20px 16px 60px; }
+    .topbar{ padding: 12px 16px; }
+    .sidebar-scrim{ display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:39; }
+    .sidebar-scrim.show{ display:block; }
+  }
+  @media (max-width:520px){
+    .topbar-stats .stat-pill span.lbl-full{ display:none; }
+    .compare{ grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="sidebar-scrim" id="scrim"></div>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-name">🧪 Chemistry Class XII</div>
+      <div class="brand-sub">CBSE 2025–26 · Subject Code 043</div>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-row">
+        <span class="progress-label">Progress</span>
+        <span class="progress-xp" id="sidebar-xp">10 XP</span>
+      </div>
+      <div class="cylinder"><div class="cylinder-fill" id="sidebar-fill" style="width:10%"></div></div>
+      <button id="reset-progress" style="margin-top:9px;background:transparent;border:none;color:var(--text-low);font-size:10.5px;padding:0;text-decoration:underline;text-underline-offset:2px;">↺ Reset progress</button>
+    </div>
+
+    <nav class="nav-section">
+      <div class="nav-heading">UNITS</div>
+      <ul class="nav-list" id="nav-units"></ul>
+    </nav>
+
+    <nav class="nav-section">
+      <div class="nav-heading">TOOLS</div>
+      <ul class="nav-list" id="nav-tools"></ul>
+    </nav>
+  </aside>
+
+  <div class="main">
+    <header class="topbar">
+      <div style="display:flex; align-items:center;">
+        <button class="hamburger" id="hamburger" aria-label="Open menu">☰</button>
+        <div class="topbar-title">🧪 Chemistry</div>
+      </div>
+      <div class="topbar-stats">
+        <span class="stat-pill xp">⚡ <span id="top-xp">10</span><span class="lbl-full">&nbsp;XP</span></span>
+        <span class="stat-pill streak">🔥 <span id="top-streak">2</span><span class="lbl-full">&nbsp;streak</span></span>
+        <span class="stat-pill units">📚 10<span class="lbl-full">&nbsp;Units</span></span>
+      </div>
+    </header>
+
+    <main class="content" id="view-root"></main>
+  </div>
+</div>
+
+<script>
+'use strict';
+/* ============================================================
+   DATA — CBSE Class 12 Chemistry (043) · 2025–26
+   Marks distribution sourced from the official CBSE marking
+   scheme: Solutions 7 · Electrochemistry 9 · Kinetics 7 ·
+   d/f-Block 7 · Coordination 7 · Haloalkanes 6 · Alcohols 6 ·
+   Aldehydes/Ketones/Acids 8 · Amines 6 · Biomolecules 7 (70 total)
+   ============================================================ */
+
+const UNITS = [
+{
+  id:'solutions', num:1, icon:'🧪', name:`Unit 1: Solutions`, short:`Solutions`,
+  marks:7, time:`75M`,
+  subtitle:`Concentration Terms · Solubility · Henry's Law · Raoult's Law · Colligative Properties · Abnormal Molar Mass`,
+  sections:[
+    { type:'cards', heading:`1.1 Concentration Terms`, items:[
+      { title:`Molarity`, formula:`M = moles of solute / volume of solution in litres`, example:`1 M NaCl → 1 mole NaCl in 1 L solution` },
+      { title:`Molality`, formula:`m = moles of solute / mass of solvent in kg`, example:`1 m NaCl → 1 mole NaCl in 1 kg solvent` },
+      { title:`Mole Fraction`, formula:`χᵢ = nᵢ / Σn`, example:`χA + χB = 1` },
+      { title:`Mass Percentage`, formula:`Mass % = (mass of solute / mass of solution) × 100` },
+    ]},
+    { type:'info', heading:`1.2 Solubility`, groups:[
+      { title:`Solubility of a solid in liquid`, points:[`Generally increases with temperature.`, `Depends on nature of solute and solvent.`] },
+      { title:`Solubility of gases in liquids`, points:[`Decreases with increase in temperature.`, `Decreases with decrease in pressure.`, `Explained using <b>Henry's Law</b>.`] },
+    ], highlight:`p = Kₕx`,
+      callout:{ tone:'orange', label:`Most asked`, text:`Henry's Law, effect of pressure/temperature on gas solubility, and numerical problems involving Kₕ.` } },
+    { type:'cards', heading:`1.3 Raoult's Law`, items:[
+      { title:`For volatile liquids`, points:[`p₁ = x₁p₁°`, `p₂ = x₂p₂°`, `Ptotal = p₁ + p₂`] },
+      { title:`Ideal Solution`, points:[`Obeys Raoult's law over the entire range of concentration.`, `ΔHmix = 0`, `ΔVmix = 0`] },
+      { title:`Non-Ideal Solution`, points:[`Shows positive deviation from Raoult's law.`, `Shows negative deviation from Raoult's law.`] },
+    ]},
+    { type:'indicators', pairs:[
+      { tone:'pos', label:`Positive deviation`, desc:`→ higher vapour pressure` },
+      { tone:'neg', label:`Negative deviation`, desc:`→ lower vapour pressure` },
+    ]},
+    { type:'cards', heading:`1.4 Colligative Properties`, items:[
+      { title:`Relative Lowering of Vapour Pressure`, formula:`(p° − p)/p° = x₂` },
+      { title:`Elevation in Boiling Point`, formula:`ΔTb = Kb m` },
+      { title:`Depression in Freezing Point`, formula:`ΔTf = Kf m` },
+      { title:`Osmotic Pressure`, formula:`π = CRT` },
+    ], callout:{ tone:'orange', label:`Exam Favourite`, text:`Numericals based on ΔTb, ΔTf, osmotic pressure and van't Hoff factor.` } },
+    { type:'info', heading:`1.5 Abnormal Molar Mass`, groups:[
+      { title:`van't Hoff Factor`, points:[
+        `i = observed colligative property / calculated colligative property`,
+        `i = normal molar mass / abnormal molar mass`,
+        `<b>Association</b> → i &lt; 1 (e.g. benzoic acid dimerising in benzene)`,
+        `<b>Dissociation</b> → i &gt; 1 (e.g. NaCl dissociating into Na⁺ and Cl⁻ in water)`,
+        `<b>No association/dissociation</b> → i = 1`,
+      ]},
+    ]},
+  ],
+  formulaSheet:[
+    {f:`M = n/V`, m:`Molarity`},
+    {f:`m = n / mass of solvent (kg)`, m:`Molality`},
+    {f:`χᵢ = nᵢ/Σn`, m:`Mole fraction`},
+    {f:`p = Kₕx`, m:`Henry's Law`},
+    {f:`pᵢ = xᵢpᵢ°`, m:`Raoult's Law`},
+    {f:`ΔTb = Kb m`, m:`Elevation in b.p.`},
+    {f:`ΔTf = Kf m`, m:`Depression in f.p.`},
+    {f:`π = CRT`, m:`Osmotic pressure`},
+    {f:`i = obs. / calc. colligative property`, m:`van't Hoff factor`},
+  ],
+  questions:[
+    {q:`Differentiate between molarity and molality.`, level:`Easy`},
+    {q:`State and explain Henry's Law.`, level:`Easy`},
+    {q:`State Raoult's Law for a solution containing volatile components.`, level:`Medium`},
+    {q:`What are ideal and non-ideal solutions?`, level:`Medium`},
+    {q:`Explain positive and negative deviations from Raoult's Law.`, level:`Medium`},
+    {q:`Define colligative properties.`, level:`Easy`},
+    {q:`Derive the expression for elevation in boiling point.`, level:`Hard`},
+    {q:`Explain osmotic pressure and its applications.`, level:`Medium`},
+    {q:`What is van't Hoff factor?`, level:`Medium`},
+    {q:`Solve numerical problems based on abnormal molar mass.`, level:`Hard`},
+  ],
+},
+{
+  id:'electrochemistry', num:2, icon:'⚡', name:`Unit 2: Electrochemistry`, short:`Electrochemistry`,
+  marks:9, time:`95M`,
+  subtitle:`Redox Reactions · EMF & Nernst Equation · Conductance · Kohlrausch's Law · Electrolysis · Cells & Corrosion`,
+  sections:[
+    { type:'cards', heading:`2.1 EMF, Nernst Equation & Gibbs Energy`, items:[
+      { title:`Cell EMF`, formula:`E°cell = E°cathode − E°anode`, example:`Reaction is spontaneous when E°cell is positive.` },
+      { title:`Nernst Equation`, formula:`Ecell = E°cell − (0.0591/n) log Q`, example:`at 298 K, for reaction with n electrons transferred` },
+      { title:`Gibbs Energy — EMF Relation`, formula:`ΔG° = −nFE°cell = −RT ln K` },
+    ]},
+    { type:'info', heading:`2.2 Conductance in Electrolytic Solutions`, groups:[
+      { title:`Specific & Molar Conductivity`, points:[
+        `Specific conductance κ = 1/ρ (depends on cell constant, κ = G* × conductance).`,
+        `Molar conductivity Λm = κ × 1000 / M — increases with dilution for both strong and weak electrolytes.`,
+        `For strong electrolytes, Λm rises slowly and linearly with √C; for weak electrolytes it rises steeply near infinite dilution.`,
+      ]},
+    ], highlight:`Λm° = λ°(cation) + λ°(anion)`,
+      callout:{ tone:'orange', label:`Most asked`, text:`Kohlrausch's Law and its use in finding Λm° of a weak electrolyte and degree of dissociation α = Λm/Λm°.` } },
+    { type:'cards', heading:`2.3 Electrolysis & Faraday's Laws`, items:[
+      { title:`Faraday's First Law`, formula:`w = Z × I × t`, example:`Mass deposited ∝ quantity of charge passed` },
+      { title:`Faraday's Second Law`, formula:`w₁/E₁ = w₂/E₂`, example:`Equal charge deposits masses in ratio of equivalent weights` },
+      { title:`Faraday Constant`, formula:`1 F = 96,500 C mol⁻¹`, example:`Charge carried by 1 mole of electrons` },
+    ]},
+    { type:'compare', heading:`2.4 Cells & Corrosion`,
+      colA:{ title:`Galvanic (Voltaic) Cell`, points:[`Converts chemical energy → electrical energy.`, `Spontaneous redox reaction (E°cell &gt; 0).`, `e.g. Daniell cell: Zn|Zn²⁺ || Cu²⁺|Cu`] },
+      colB:{ title:`Electrolytic Cell`, points:[`Converts electrical energy → chemical energy.`, `Non-spontaneous reaction driven by external EMF.`, `Used in electrolysis, electroplating, refining.`] },
+      note:`Dry cell & mercury cell (primary) · Lead storage battery (secondary, rechargeable) · H₂–O₂ fuel cells · Corrosion is an electrochemical process — rusting occurs when Fe is oxidised at one site while O₂ is reduced at another.` },
+  ],
+  formulaSheet:[
+    {f:`Ecell = E°cell − (0.0591/n) log Q`, m:`Nernst equation (298 K)`},
+    {f:`ΔG° = −nFE°cell`, m:`Gibbs energy–EMF relation`},
+    {f:`Λm = 1000κ/M`, m:`Molar conductivity`},
+    {f:`Λm° = λ°+ + λ°−`, m:`Kohlrausch's Law`},
+    {f:`α = Λm/Λm°`, m:`Degree of dissociation`},
+    {f:`w = (E/96500) × I × t`, m:`Faraday's first law`},
+  ],
+  questions:[
+    {q:`Derive the Nernst equation for a general electrode reaction.`, level:`Hard`},
+    {q:`State Kohlrausch's Law and give one of its applications.`, level:`Medium`},
+    {q:`Derive the relationship between Gibbs energy change and EMF of a cell.`, level:`Hard`},
+    {q:`Describe the construction and working of a galvanic cell with a labelled diagram.`, level:`Medium`},
+    {q:`Explain the electrolysis of aqueous sodium chloride with products at each electrode.`, level:`Medium`},
+    {q:`Explain rusting of iron as an electrochemical process.`, level:`Medium`},
+    {q:`A solution of Ni(NO₃)₂ is electrolysed — calculate the mass of Ni deposited using Faraday's laws.`, level:`Hard`},
+    {q:`Distinguish between primary and secondary cells with examples.`, level:`Easy`},
+    {q:`Explain the working of a hydrogen–oxygen fuel cell.`, level:`Medium`},
+    {q:`Draw and interpret the graph of molar conductivity vs √C for strong and weak electrolytes.`, level:`Medium`},
+  ],
+},
+{
+  id:'kinetics', num:3, icon:'🔥', name:`Unit 3: Chemical Kinetics`, short:`Chem. Kinetics`,
+  marks:7, time:`70M`,
+  subtitle:`Rate of Reaction · Order & Molecularity · Integrated Rate Laws · Collision Theory · Arrhenius Equation`,
+  sections:[
+    { type:'cards', heading:`3.1 Rate of a Reaction`, items:[
+      { title:`Average Rate`, formula:`Rate = −Δ[R]/Δt = Δ[P]/Δt`, example:`measured over a finite time interval` },
+      { title:`Instantaneous Rate`, formula:`Rate = −d[R]/dt`, example:`slope of the tangent on concentration vs time curve` },
+      { title:`Rate Law`, formula:`Rate = k[A]ˣ[B]ʸ`, example:`x, y determined experimentally, not from the balanced equation` },
+    ]},
+    { type:'compare', heading:`3.2 Order vs Molecularity`,
+      colA:{ title:`Order of Reaction`, points:[`Sum of powers of concentration terms in the rate law (x + y).`, `Determined experimentally.`, `Can be zero, fractional, or a whole number.`] },
+      colB:{ title:`Molecularity`, points:[`Number of reacting species colliding in an elementary step.`, `A theoretical, whole-number concept only.`, `Cannot be zero or fractional.`] } },
+    { type:'cards', heading:`3.3 Integrated Rate Equations & Half-Life`, items:[
+      { title:`Zero Order`, points:[`[A] = [A]₀ − kt`, `t½ = [A]₀ / 2k`] },
+      { title:`First Order`, points:[`k = (2.303/t) log([A]₀/[A])`, `t½ = 0.693/k`] },
+    ], callout:{ tone:'orange', label:`Most asked`, text:`Half-life numericals for first order reactions, graphical determination of order, and pseudo first-order reactions (e.g. acid hydrolysis of an ester).` } },
+    { type:'info', heading:`3.4 Collision Theory & Activation Energy`, groups:[
+      { title:`Collision Theory (elementary idea)`, points:[
+        `Reactions occur through collisions between reactant molecules.`,
+        `Only "effective" collisions — with energy ≥ activation energy and correct orientation — lead to products.`,
+      ]},
+    ], highlight:`k = A e^(−Ea/RT)`,
+    },
+  ],
+  formulaSheet:[
+    {f:`Rate = −Δ[R]/Δt`, m:`Average rate`},
+    {f:`k = (2.303/t) log([A]₀/[A])`, m:`First order rate constant`},
+    {f:`t½ = 0.693/k`, m:`First-order half-life`},
+    {f:`t½ = [A]₀/2k`, m:`Zero-order half-life`},
+    {f:`k = A e^(−Ea/RT)`, m:`Arrhenius equation`},
+    {f:`log(k₂/k₁) = Ea/2.303R × (1/T₁ − 1/T₂)`, m:`Two-temperature Arrhenius form`},
+  ],
+  questions:[
+    {q:`Define rate of reaction, order and molecularity — distinguish between the two.`, level:`Easy`},
+    {q:`Derive the integrated rate law for a first-order reaction.`, level:`Hard`},
+    {q:`Show that the half-life of a first-order reaction is independent of initial concentration.`, level:`Hard`},
+    {q:`Define activation energy and represent it on a potential energy diagram.`, level:`Medium`},
+    {q:`State and explain the Arrhenius equation.`, level:`Medium`},
+    {q:`A first-order reaction takes 40 minutes for 30% decomposition — calculate t½.`, level:`Hard`},
+    {q:`Explain pseudo first-order reactions with a suitable example.`, level:`Medium`},
+    {q:`How do temperature and a catalyst affect the rate constant of a reaction?`, level:`Easy`},
+    {q:`Distinguish between order and molecularity of a reaction with an example each.`, level:`Medium`},
+    {q:`Sketch and interpret a plot of log k vs 1/T.`, level:`Medium`},
+  ],
+},
+{
+  id:'dfblock', num:4, icon:'⚗️', name:`Unit 4: d- and f-Block Elements`, short:`d/f-Block`,
+  marks:7, time:`80M`,
+  subtitle:`Transition Metal Trends · Colour & Magnetism · K₂Cr₂O₇ & KMnO₄ · Lanthanoids · Actinoids`,
+  sections:[
+    { type:'cards', heading:`4.1 General Trends in Transition Metals`, items:[
+      { title:`Electronic Configuration`, formula:`(n−1)d¹⁻¹⁰ ns⁰⁻²`, example:`comparable energies of (n-1)d and ns orbitals` },
+      { title:`Magnetic Moment`, formula:`μ = √n(n+2) BM`, example:`n = number of unpaired electrons` },
+      { title:`Variable Oxidation States`, points:[`Arise from comparable energy of (n−1)d and ns electrons.`, `Both can take part in bonding.`] },
+      { title:`Colour`, points:[`Due to d–d transitions of unpaired electrons.`, `Sc³⁺ (d⁰) and Zn²⁺ (d¹⁰) are colourless.`] },
+    ]},
+    { type:'info', heading:`4.2 Important Compounds`, groups:[
+      { title:`Potassium Dichromate (K₂Cr₂O₇)`, points:[`Prepared from chromite ore (FeCr₂O₄) via sodium chromate → sodium dichromate → potassium dichromate.`, `Powerful oxidising agent in acidic medium.`] },
+      { title:`Potassium Permanganate (KMnO₄)`, points:[`Prepared from pyrolusite (MnO₂).`, `Strong oxidiser; acts differently in acidic, neutral, and alkaline media.`] },
+    ], highlight:`Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O`,
+      callout:{ tone:'orange', label:`Most asked`, text:`Balanced half-reactions for K₂Cr₂O₇ and KMnO₄, colour and magnetic property reasoning, and spin-only magnetic moment numericals.` } },
+    { type:'compare', heading:`4.3 Lanthanoids vs Actinoids`,
+      colA:{ title:`Lanthanoids`, points:[`[Xe] 4f¹⁻¹⁴ 5d⁰⁻¹ 6s²`, `+3 is the most common oxidation state.`, `Lanthanoid contraction — steady decrease in size across the series due to poor shielding by 4f electrons.`] },
+      colB:{ title:`Actinoids`, points:[`[Rn] 5f¹⁻¹⁴ 6d⁰⁻² 7s²`, `Oxidation states more variable (+3 to +7).`, `All are radioactive; actinoid contraction is greater than lanthanoid contraction.`] } },
+  ],
+  formulaSheet:[
+    {f:`μ = √n(n+2) BM`, m:`Spin-only magnetic moment`},
+    {f:`Cr₂O₇²⁻ + 14H⁺ + 6e⁻ → 2Cr³⁺ + 7H₂O`, m:`K₂Cr₂O₇ in acidic medium`},
+    {f:`MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O`, m:`KMnO₄ in acidic medium`},
+  ],
+  questions:[
+    {q:`Why do transition elements show variable oxidation states?`, level:`Easy`},
+    {q:`Explain why Zn, Cd and Hg are not regarded as transition elements.`, level:`Medium`},
+    {q:`Account for the colour of transition metal ions on the basis of d–d transitions.`, level:`Medium`},
+    {q:`What is lanthanoid contraction? State its consequences.`, level:`Medium`},
+    {q:`Describe the preparation of potassium dichromate from chromite ore.`, level:`Hard`},
+    {q:`Write the ionic equation for K₂Cr₂O₇ acting as an oxidising agent in acidic medium.`, level:`Medium`},
+    {q:`Distinguish between lanthanoids and actinoids.`, level:`Easy`},
+    {q:`Why do transition metals readily form complexes?`, level:`Easy`},
+    {q:`Why is E° for Mn³⁺/Mn²⁺ much more positive than that for Cr³⁺/Cr²⁺?`, level:`Hard`},
+    {q:`Calculate the spin-only magnetic moment of Fe²⁺ (d⁶, high spin).`, level:`Hard`},
+  ],
+},
+{
+  id:'coordination', num:5, icon:'🧬', name:`Unit 5: Coordination Compounds`, short:`Coordination Cpds`,
+  marks:7, time:`80M`,
+  subtitle:`Ligands & Nomenclature · Werner's Theory · VBT & CFT · Isomerism · Biological Importance`,
+  sections:[
+    { type:'cards', heading:`5.1 Basic Terminology`, items:[
+      { title:`Coordination Entity`, example:`[Co(NH₃)₆]Cl₃ — Co³⁺ is the central ion, NH₃ is the ligand` },
+      { title:`Coordination Number`, formula:`CN = number of donor atoms bonded to the central metal`, example:`en (ethylenediamine) is bidentate — [Co(en)₃]³⁺ has CN = 6` },
+      { title:`Ligand Types`, points:[`Monodentate (Cl⁻, NH₃), Bidentate (en, C₂O₄²⁻), Polydentate (EDTA).`, `Ambidentate ligands (NO₂⁻, SCN⁻) can bind through either of two donor atoms.`] },
+    ]},
+    { type:'info', heading:`5.2 IUPAC Nomenclature`, groups:[
+      { title:`Naming Rules`, points:[
+        `Cation is named before the anion.`,
+        `Ligands are named alphabetically before the metal, regardless of charge.`,
+        `Anionic ligand names end in "-o" (chlorido, cyanido); neutral ligands mostly keep their name (aqua, ammine).`,
+        `Oxidation state of the central metal is written in Roman numerals in brackets.`,
+        `If the complex ion is an anion, the metal name ends in "-ate".`,
+      ]},
+    ]},
+    { type:'compare', heading:`5.3 Valence Bond Theory vs Crystal Field Theory`,
+      colA:{ title:`Valence Bond Theory (VBT)`, points:[`Geometry determined by hybridisation of metal orbitals.`, `sp³ → tetrahedral, dsp² → square planar, sp³d²/d²sp³ → octahedral.`, `Distinguishes inner vs outer orbital complexes.`] },
+      colB:{ title:`Crystal Field Theory (CFT)`, points:[`d-orbitals split under an octahedral/tetrahedral field into t2g and eg sets.`, `Splitting energy is Δo (or Δt).`, `Explains colour and magnetic behaviour (high spin vs low spin).`] } },
+    { type:'compare', heading:`5.4 Isomerism in Coordination Compounds`,
+      colA:{ title:`Structural Isomerism`, points:[`Ionisation isomerism`, `Linkage isomerism (via ambidentate ligands)`, `Coordination isomerism`, `Solvate (hydrate) isomerism`] },
+      colB:{ title:`Stereoisomerism`, points:[`Geometrical isomerism (cis–trans)`, `Optical isomerism (non-superimposable mirror images)`] },
+      note:`🎯 Most asked: naming complexes, identifying hybridisation & magnetic nature via VBT, drawing cis/trans and optical isomers, and the role of coordination compounds in haemoglobin, chlorophyll and metal extraction (Ag, Au via cyanide complexes).` },
+  ],
+  formulaSheet:[
+    {f:`CN([Co(en)₃]³⁺) = 6`, m:`en is bidentate ×3`},
+    {f:`Δo`, m:`Octahedral crystal field splitting energy`},
+    {f:`sp³d²  /  d²sp³`, m:`Octahedral hybridisation (outer / inner orbital)`},
+  ],
+  questions:[
+    {q:`Write the IUPAC name of [Co(NH₃)₅Cl]Cl₂.`, level:`Medium`},
+    {q:`Explain the postulates of Werner's theory of coordination compounds.`, level:`Hard`},
+    {q:`Define crystal field splitting energy (Δo).`, level:`Easy`},
+    {q:`Distinguish between weak field and strong field ligands with an example each.`, level:`Medium`},
+    {q:`What is a chelate? Give an example of a chelating ligand.`, level:`Easy`},
+    {q:`Explain geometrical isomerism in coordination compounds with a suitable example.`, level:`Medium`},
+    {q:`What is linkage isomerism? Explain with an example.`, level:`Medium`},
+    {q:`Discuss the importance of coordination compounds in biological systems and metal extraction.`, level:`Medium`},
+    {q:`Using VBT, explain the hybridisation and shape of [Ni(CN)₄]²⁻.`, level:`Hard`},
+    {q:`Explain why [Fe(H₂O)₆]³⁺ is strongly paramagnetic while [Fe(CN)₆]³⁻ is weakly paramagnetic.`, level:`Hard`},
+  ],
+},
+{
+  id:'haloalkanes', num:6, icon:'🧪', name:`Unit 6: Haloalkanes & Haloarenes`, short:`Haloalkanes`,
+  marks:6, time:`65M`,
+  subtitle:`Nomenclature · C–X Bond · SN1 & SN2 Mechanisms · Directive Influence · Environmental Effects`,
+  sections:[
+    { type:'cards', heading:`6.1 Nature of the C–X Bond`, items:[
+      { title:`Haloalkanes`, points:[`C–X bond is polar; halogen is more electronegative than carbon.`, `Bond enthalpy trend: C–F &gt; C–Cl &gt; C–Br &gt; C–I.`] },
+      { title:`Haloarenes`, points:[`C–X bond is shorter & stronger due to resonance and sp² carbon.`, `Less reactive towards nucleophilic substitution than haloalkanes.`] },
+    ]},
+    { type:'compare', heading:`6.2 Mechanism of Nucleophilic Substitution`,
+      colA:{ title:`SN1`, points:[`Two-step mechanism via a carbocation intermediate.`, `First-order kinetics: Rate = k[R–X]`, `Favoured by 3° halides; proceeds with racemisation.`] },
+      colB:{ title:`SN2`, points:[`One-step, concerted mechanism (backside attack).`, `Second-order kinetics: Rate = k[R–X][Nu⁻]`, `Favoured by 1° halides; proceeds with Walden inversion.`] } },
+    { type:'info', heading:`6.3 Directive Influence & Environmental Effects`, groups:[
+      { title:`Electrophilic Substitution in Haloarenes`, points:[
+        `Halogens are <b>o-/p-directing</b> due to resonance donation of the lone pair, yet <b>deactivate</b> the ring overall due to their −I effect.`,
+      ]},
+      { title:`Uses & Environmental Effects`, points:[
+        `Freons (CFCs) — used as refrigerants; deplete the stratospheric ozone layer.`,
+        `DDT — effective insecticide, but non-biodegradable and persists in the environment.`,
+        `Iodoform — used as an antiseptic.`,
+      ]},
+    ], callout:{ tone:'orange', label:`Most asked`, text:`SN1 vs SN2 comparison, optical activity & racemisation in substitution, directive influence of halogens, and effects of freons/DDT on the environment.` } },
+  ],
+  formulaSheet:[
+    {f:`Rate(SN1) = k[R–X]`, m:`First-order kinetics`},
+    {f:`Rate(SN2) = k[R–X][Nu⁻]`, m:`Second-order kinetics`},
+  ],
+  questions:[
+    {q:`Distinguish between SN1 and SN2 mechanisms of substitution.`, level:`Medium`},
+    {q:`(+)-2-Bromobutane on SN1 hydrolysis gives an optically inactive product — explain.`, level:`Hard`},
+    {q:`Arrange the following in order of reactivity towards SN1: benzyl, allyl, 3°, 2°, 1° halide.`, level:`Medium`},
+    {q:`Why are haloarenes less reactive than haloalkanes towards nucleophilic substitution?`, level:`Medium`},
+    {q:`Explain the directive influence of the halogen in electrophilic substitution of chlorobenzene.`, level:`Medium`},
+    {q:`What are freons? Why are they considered environmentally harmful?`, level:`Easy`},
+    {q:`Write the use of DDT and explain why it is an environmental hazard.`, level:`Easy`},
+    {q:`Describe the Wurtz reaction with a suitable example.`, level:`Easy`},
+    {q:`Explain the Finkelstein and Swarts reactions.`, level:`Medium`},
+    {q:`Why is the C–X bond length in haloarenes shorter than in haloalkanes?`, level:`Hard`},
+  ],
+},
+{
+  id:'alcohols', num:7, icon:'🧫', name:`Unit 7: Alcohols, Phenols & Ethers`, short:`Alcohols/Phenols`,
+  marks:6, time:`65M`,
+  subtitle:`Preparation & Properties · Acidic Nature of Phenol · Williamson Synthesis · Distinguishing Tests`,
+  sections:[
+    { type:'cards', heading:`7.1 Alcohols`, items:[
+      { title:`Preparation`, points:[`Acid-catalysed hydration of alkenes.`, `Reduction of aldehydes/ketones.`, `From Grignard reagents.`] },
+      { title:`Reactions`, points:[`1° alcohol → aldehyde → carboxylic acid on oxidation.`, `2° alcohol → ketone; 3° alcohol resists oxidation.`, `Dehydration follows Zaitsev's rule (E1 mechanism, via carbocation).`] },
+      { title:`Lucas Test`, formula:`3° reacts instantly, 2° in a few minutes, 1° on heating`, example:`used to distinguish 1°, 2° and 3° alcohols` },
+    ]},
+    { type:'info', heading:`7.2 Phenols`, groups:[
+      { title:`Acidic Nature`, points:[
+        `Phenoxide ion is resonance-stabilised, making phenol more acidic than an alcohol.`,
+        `Electron-withdrawing substituents (e.g. −NO₂) increase acidity; electron-donating groups decrease it.`,
+      ]},
+      { title:`Preparation & Reactions`, points:[
+        `Industrially made from cumene (cumene process).`,
+        `Undergoes electrophilic substitution (o-/p-directing): bromination, nitration.`,
+        `Kolbe's reaction and Reimer–Tiemann reaction introduce −COOH and −CHO groups respectively.`,
+      ]},
+    ]},
+    { type:'cards', heading:`7.3 Ethers`, items:[
+      { title:`Williamson Synthesis`, formula:`R–ONa + R'–X → R–O–R'`, example:`SN2 mechanism; works best with a 1° alkyl halide` },
+      { title:`Cleavage by HI`, points:[`Follows Markovnikov's rule with excess HI.`] },
+    ], callout:{ tone:'orange', label:`Most asked`, text:`Mechanism of acid-catalysed dehydration, Lucas & iodoform tests, acidity order of phenols vs alcohols, and Williamson synthesis limitations.` } },
+  ],
+  formulaSheet:[
+    {f:`R–ONa + R'X → ROR'`, m:`Williamson ether synthesis`},
+    {f:`C₆H₅ONa + CO₂ → salicylic acid`, m:`Kolbe's reaction`},
+    {f:`C₆H₅OH + CHCl₃ + NaOH → salicylaldehyde`, m:`Reimer–Tiemann reaction`},
+  ],
+  questions:[
+    {q:`Explain the mechanism of acid-catalysed dehydration of ethanol.`, level:`Hard`},
+    {q:`How would you distinguish 1°, 2° and 3° alcohols using the Lucas test?`, level:`Medium`},
+    {q:`Why is phenol more acidic than ethanol? Explain using resonance.`, level:`Medium`},
+    {q:`Write the equation for the conversion of phenol to salicylaldehyde.`, level:`Medium`},
+    {q:`Explain the Williamson synthesis of ethers with its mechanism.`, level:`Medium`},
+    {q:`Why can't tert-butyl bromide be used to prepare tert-butyl methyl ether by the Williamson method?`, level:`Hard`},
+    {q:`Describe Kolbe's reaction.`, level:`Easy`},
+    {q:`Explain the industrial (cumene) process for the preparation of phenol.`, level:`Medium`},
+    {q:`Arrange in increasing order of acidity: phenol, o-nitrophenol, ethanol.`, level:`Medium`},
+    {q:`How would you distinguish propan-1-ol from propan-2-ol using the iodoform test?`, level:`Easy`},
+  ],
+},
+{
+  id:'aldehydes', num:8, icon:'🔬', name:`Unit 8: Aldehydes, Ketones & Carboxylic Acids`, short:`Aldehydes/Ketones`,
+  marks:8, time:`85M`,
+  subtitle:`Nucleophilic Addition · Named Reactions · Acidity of Carboxylic Acids · Distinguishing Tests`,
+  sections:[
+    { type:'cards', heading:`8.1 The Carbonyl Group & Preparation`, items:[
+      { title:`Carbonyl Group`, points:[`C=O is polar; sp² carbon is electrophilic.`, `Susceptible to attack by nucleophiles.`] },
+      { title:`Key Preparations`, points:[`Rosenmund reduction: RCOCl + H₂ (Pd/BaSO₄) → RCHO`, `Ketones via Friedel–Crafts acylation.`] },
+    ]},
+    { type:'compare', heading:`8.2 Distinguishing Tests`,
+      colA:{ title:`Tollens' Reagent`, points:[`Ag(NH₃)₂⁺ oxidises aldehydes.`, `Gives a bright silver-mirror deposit.`] },
+      colB:{ title:`Fehling's Solution`, points:[`Cu²⁺ complex oxidises aliphatic aldehydes only.`, `Gives a reddish-brown Cu₂O precipitate.`] },
+      note:`Iodoform test detects a CH₃CO– group (methyl ketones and ethanol/acetaldehyde-type alcohols).` },
+    { type:'cards', heading:`8.3 Reactions at the α-Carbon`, items:[
+      { title:`Aldol Condensation`, formula:`2 CH₃CHO --dil. NaOH--> β-hydroxy aldehyde → (−H₂O) α,β-unsaturated aldehyde`, example:`requires at least one α-hydrogen` },
+      { title:`Cannizzaro Reaction`, formula:`2 HCHO + conc. NaOH → CH₃OH + HCOONa`, example:`only for aldehydes with no α-hydrogen` },
+    ]},
+    { type:'info', heading:`8.4 Carboxylic Acids`, groups:[
+      { title:`Acidic Nature`, points:[
+        `Carboxylate ion is resonance-stabilised.`,
+        `Electron-withdrawing groups (Cl, NO₂) increase acidity; alkyl groups decrease it.`,
+      ]},
+      { title:`HVZ Reaction`, points:[`RCH₂COOH + Cl₂/Red P → RCHClCOOH — introduces halogen at the α-carbon.`] },
+    ], callout:{ tone:'orange', label:`Exam Favourite`, text:`Nucleophilic addition mechanism, aldol vs Cannizzaro conditions, and ranking acidic strength of substituted carboxylic acids & phenol.` } },
+  ],
+  formulaSheet:[
+    {f:`RCOCl + H₂ --Pd/BaSO₄--> RCHO`, m:`Rosenmund reduction`},
+    {f:`2HCHO + NaOH → CH₃OH + HCOONa`, m:`Cannizzaro reaction`},
+    {f:`RCH₂COOH + Cl₂/P → RCHClCOOH`, m:`HVZ reaction`},
+  ],
+  questions:[
+    {q:`Write the mechanism of nucleophilic addition of HCN to acetaldehyde.`, level:`Hard`},
+    {q:`Distinguish between aldehydes and ketones using Tollens' and Fehling's reagents.`, level:`Easy`},
+    {q:`What is the Cannizzaro reaction? Give an example.`, level:`Medium`},
+    {q:`Explain aldol condensation with its mechanism.`, level:`Hard`},
+    {q:`Arrange in decreasing order of acidic strength: formic acid, acetic acid, chloroacetic acid, phenol.`, level:`Medium`},
+    {q:`Describe the Hell–Volhard–Zelinsky reaction.`, level:`Medium`},
+    {q:`How is benzaldehyde prepared from toluene?`, level:`Medium`},
+    {q:`Explain the iodoform test and its use in distinguishing methyl ketones.`, level:`Easy`},
+    {q:`Give the conversions: ethanoic acid → ethanol, and ethanol → ethanoic acid.`, level:`Medium`},
+    {q:`Why do carboxylic acids not give the characteristic reactions of the carbonyl group?`, level:`Hard`},
+  ],
+},
+{
+  id:'amines', num:9, icon:'🧬', name:`Unit 9: Amines`, short:`Amines`,
+  marks:6, time:`65M`,
+  subtitle:`Classification & Basicity · Preparation Methods · Distinguishing Tests · Diazonium Salts`,
+  sections:[
+    { type:'cards', heading:`9.1 Classification & Preparation`, items:[
+      { title:`Classification`, points:[`1°, 2°, 3° amines classified by number of H atoms replaced on NH₃.`, `Pyramidal shape — sp³ nitrogen with a lone pair.`] },
+      { title:`Key Preparations`, points:[`Gabriel phthalimide synthesis — gives pure 1° amine only, not aromatic.`, `Hofmann bromamide degradation — reduces chain length by one carbon.`, `Reduction of nitro compounds / nitriles.`] },
+    ]},
+    { type:'info', heading:`9.2 Basic Character`, groups:[
+      { title:`Basicity Trends`, points:[
+        `Aliphatic amines are more basic than aniline — the lone pair on N in aniline is delocalised into the ring.`,
+        `In aqueous solution, order among aliphatic amines is 2° &gt; 1° &gt; 3° due to steric hindrance and solvation effects.`,
+      ]},
+    ]},
+    { type:'compare', heading:`9.3 Distinguishing Tests`,
+      colA:{ title:`Hinsberg Test`, points:[`Uses benzenesulfonyl chloride.`, `Distinguishes 1°, 2° and 3° amines by solubility of the product in alkali.`] },
+      colB:{ title:`Carbylamine Test`, points:[`RNH₂ + CHCl₃ + alc. KOH → RNC (foul smelling isocyanide).`, `Positive only for 1° amines.`] } },
+    { type:'info', heading:`9.4 Diazonium Salts`, groups:[
+      { title:`Preparation & Importance`, points:[
+        `ArNH₂ + NaNO₂/HCl at 0–5 °C → ArN₂⁺Cl⁻ (diazotisation).`,
+        `Sandmeyer reaction replaces −N₂⁺ with −Cl, −Br or −CN using Cu(I) salts.`,
+        `Coupling with phenols/amines gives azo dyes.`,
+      ]},
+    ], callout:{ tone:'orange', label:`Most asked`, text:`Basicity ranking of amines, Hinsberg/carbylamine tests, and conversions via diazonium salts (Sandmeyer, Balz–Schiemann).` } },
+  ],
+  formulaSheet:[
+    {f:`RCONH₂ + Br₂/NaOH → RNH₂`, m:`Hofmann bromamide degradation`},
+    {f:`RNH₂ + CHCl₃ + KOH → RNC`, m:`Carbylamine test (1° amine)`},
+    {f:`ArNH₂ + NaNO₂/HCl (0–5°C) → ArN₂⁺Cl⁻`, m:`Diazotisation`},
+  ],
+  questions:[
+    {q:`Arrange in increasing order of basic strength: aniline, methylamine, dimethylamine, N,N-dimethylaniline.`, level:`Hard`},
+    {q:`Explain the Hofmann bromamide degradation reaction.`, level:`Medium`},
+    {q:`How would you convert aniline to chlorobenzene?`, level:`Medium`},
+    {q:`Describe the Gabriel phthalimide synthesis. Why can't it prepare an aromatic 1° amine?`, level:`Hard`},
+    {q:`Describe the carbylamine test with its equation.`, level:`Easy`},
+    {q:`How would you distinguish 1°, 2° and 3° amines using Hinsberg's reagent?`, level:`Medium`},
+    {q:`Why does aniline not undergo the Friedel–Crafts reaction?`, level:`Medium`},
+    {q:`Describe the preparation and importance of diazonium salts.`, level:`Medium`},
+    {q:`Explain the coupling reaction of benzenediazonium chloride with phenol.`, level:`Medium`},
+    {q:`Why is aniline a weaker base than ethylamine?`, level:`Easy`},
+  ],
+},
+{
+  id:'biomolecules', num:10, icon:'🧪', name:`Unit 10: Biomolecules`, short:`Biomolecules`,
+  marks:7, time:`70M`,
+  subtitle:`Carbohydrates · Proteins & Enzymes · Hormones & Vitamins · DNA and RNA`,
+  sections:[
+    { type:'info', heading:`10.1 Carbohydrates`, groups:[
+      { title:`Classification`, points:[
+        `Monosaccharides — glucose (aldohexose), fructose (ketohexose).`,
+        `Oligosaccharides — sucrose, maltose, lactose (disaccharides).`,
+        `Polysaccharides — starch, cellulose, glycogen.`,
+      ]},
+      { title:`Reducing vs Non-Reducing Sugars`, points:[
+        `Sucrose is a <b>non-reducing</b> sugar — its glycosidic linkage involves both anomeric carbons of glucose and fructose.`,
+      ]},
+    ]},
+    { type:'cards', heading:`10.2 Proteins`, items:[
+      { title:`Peptide Bond`, formula:`–CO–NH–`, example:`links amino acids into a polypeptide chain` },
+      { title:`Structure Levels`, points:[`Primary — sequence of amino acids.`, `Secondary — α-helix / β-pleated sheet (H-bonding).`, `Tertiary — overall 3D folding.`, `Quaternary — assembly of subunits (e.g. haemoglobin).`] },
+      { title:`Denaturation`, points:[`Loss of biological activity due to disruption of secondary & tertiary structure (heat, pH change).`, `Primary structure remains intact.`] },
+    ]},
+    { type:'info', heading:`10.3 Enzymes, Hormones & Vitamins`, groups:[
+      { title:`Enzymes & Hormones (elementary idea)`, points:[
+        `Enzymes are biocatalysts with high specificity for a substrate.`,
+        `Hormones are chemical messengers, e.g. insulin, thyroxine, adrenaline.`,
+      ]},
+      { title:`Vitamins`, points:[
+        `Fat-soluble (A, D, E, K) — stored in the body.`,
+        `Water-soluble (B, C) — excreted, need regular dietary intake.`,
+        `Deficiency: Vitamin A → night blindness · Vitamin C → scurvy · Vitamin D → rickets · Vitamin B₁ → beriberi.`,
+      ]},
+    ]},
+    { type:'compare', heading:`10.4 Nucleic Acids`,
+      colA:{ title:`DNA`, points:[`Sugar: deoxyribose.`, `Bases: A, T, G, C.`, `Double helix — stores genetic information.`] },
+      colB:{ title:`RNA`, points:[`Sugar: ribose.`, `Bases: A, U, G, C.`, `Usually single-stranded — mRNA, tRNA, rRNA drive protein synthesis.`] },
+      note:`🎯 Most asked: denaturation concept, reducing vs non-reducing sugars, DNA vs RNA differences, and matching vitamins to their deficiency diseases.` },
+  ],
+  formulaSheet:[
+    {f:`C₆H₁₂O₆`, m:`Glucose / fructose (glucose = aldohexose)`},
+    {f:`–CO–NH–`, m:`Peptide bond`},
+    {f:`A–T, G–C`, m:`DNA base pairing`},
+  ],
+  questions:[
+    {q:`What are reducing sugars? Why is sucrose a non-reducing sugar?`, level:`Medium`},
+    {q:`Define glycosidic linkage and peptide linkage.`, level:`Easy`},
+    {q:`Distinguish between fibrous and globular proteins.`, level:`Medium`},
+    {q:`What is meant by denaturation of a protein? Give an example.`, level:`Medium`},
+    {q:`Distinguish between DNA and RNA on the basis of structure, composition and function.`, level:`Medium`},
+    {q:`State the main biological functions of carbohydrates and proteins.`, level:`Easy`},
+    {q:`What are hormones? Give two examples with their function.`, level:`Easy`},
+    {q:`Classify vitamins and name the deficiency diseases of vitamins A, C and D.`, level:`Easy`},
+    {q:`What are enzymes? Describe their characteristic properties.`, level:`Medium`},
+    {q:`Draw the open-chain structure of glucose.`, level:`Hard`},
+  ],
+},
+]; // end UNITS
+
+const TOOLS = [
+  { id:'quiz', icon:'🎯', name:`Practice Quiz`, desc:`20 mixed MCQs across all 10 units` },
+  { id:'flashcards', icon:'⚡', name:`Flash Cards`, desc:`Flip through every key formula` },
+  { id:'reactions', icon:'🧠', name:`Reaction Revision`, desc:`Named reactions, fast recall` },
+  { id:'important', icon:'📋', name:`Important Questions`, desc:`Board Qs from every unit` },
+  { id:'quickref', icon:'📄', name:`Exam Quick Ref`, desc:`All formula sheets, one page` },
+];
+
+const REACTIONS = [
+  { name:`Rosenmund Reduction`, unit:`Aldehydes/Ketones`, eq:`RCOCl + H₂ --Pd/BaSO₄--> RCHO`, note:`Poisoned catalyst stops over-reduction to the alcohol.` },
+  { name:`Etard Reaction`, unit:`Aldehydes/Ketones`, eq:`C₆H₅CH₃ --CrO₂Cl₂--> (complex) --H₃O⁺--> C₆H₅CHO`, note:`Converts toluene directly to benzaldehyde.` },
+  { name:`Cannizzaro Reaction`, unit:`Aldehydes/Ketones`, eq:`2HCHO + conc. NaOH → CH₃OH + HCOONa`, note:`Only for aldehydes with no α-hydrogen.` },
+  { name:`Aldol Condensation`, unit:`Aldehydes/Ketones`, eq:`2CH₃CHO --dil. NaOH--> CH₃CH(OH)CH₂CHO --(−H₂O)--> crotonaldehyde`, note:`Requires at least one α-hydrogen.` },
+  { name:`Hell–Volhard–Zelinsky (HVZ)`, unit:`Aldehydes/Ketones`, eq:`RCH₂COOH + Cl₂/Red P → RCHClCOOH`, note:`α-halogenation of carboxylic acids.` },
+  { name:`Kolbe's Reaction`, unit:`Alcohols/Phenols`, eq:`C₆H₅ONa + CO₂ (4–7 atm, 125°C) → salicylic acid (after H⁺)`, note:`Electrophilic substitution of sodium phenoxide with CO₂.` },
+  { name:`Reimer–Tiemann Reaction`, unit:`Alcohols/Phenols`, eq:`C₆H₅OH + CHCl₃ + NaOH → salicylaldehyde`, note:`Introduces a −CHO group ortho to −OH.` },
+  { name:`Williamson Ether Synthesis`, unit:`Alcohols/Phenols`, eq:`RONa + R'X (1°) → ROR'`, note:`SN2 mechanism — best with a 1° alkyl halide.` },
+  { name:`Finkelstein Reaction`, unit:`Haloalkanes`, eq:`RCl/RBr + NaI (dry acetone) → RI`, note:`Converts alkyl chloride/bromide to iodide.` },
+  { name:`Swarts Reaction`, unit:`Haloalkanes`, eq:`RCl/RBr + AgF/Hg₂F₂/CoF₂/SbF₃ → RF`, note:`Halogen exchange to prepare alkyl fluorides.` },
+  { name:`Wurtz Reaction`, unit:`Haloalkanes`, eq:`2RX + 2Na (dry ether) → R–R`, note:`Couples two alkyl halides to a longer-chain alkane.` },
+  { name:`Sandmeyer Reaction`, unit:`Amines`, eq:`ArN₂⁺Cl⁻ + CuCl/CuBr/CuCN → ArCl/ArBr/ArCN`, note:`Replaces the diazonium group using Cu(I) salts.` },
+  { name:`Balz–Schiemann Reaction`, unit:`Amines`, eq:`ArN₂⁺BF₄⁻ --heat--> ArF`, note:`Route to aryl fluorides.` },
+  { name:`Gabriel Phthalimide Synthesis`, unit:`Amines`, eq:`Phthalimide --KOH--> R–X--> N-alkyl phthalimide --hydrolysis--> RNH₂`, note:`Gives pure 1° amine; fails for aromatic amines.` },
+  { name:`Hofmann Bromamide Degradation`, unit:`Amines`, eq:`RCONH₂ + Br₂/NaOH → RNH₂`, note:`Product has one carbon less than the amide.` },
+  { name:`Carbylamine Reaction`, unit:`Amines`, eq:`RNH₂ + CHCl₃ + alc. KOH → RNC`, note:`Foul-smelling test, positive only for 1° amines.` },
+  { name:`Diazotisation`, unit:`Amines`, eq:`ArNH₂ + NaNO₂/HCl (0–5°C) → ArN₂⁺Cl⁻`, note:`Gateway reaction to dozens of aryl derivatives.` },
+  { name:`K₂Cr₂O₇ Preparation`, unit:`d/f-Block`, eq:`FeCr₂O₄ → Na₂CrO₄ → Na₂Cr₂O₇ → K₂Cr₂O₇`, note:`Industrial route from chromite ore.` },
+  { name:`KMnO₄ Oxidation (acidic)`, unit:`d/f-Block`, eq:`MnO₄⁻ + 8H⁺ + 5e⁻ → Mn²⁺ + 4H₂O`, note:`Strong oxidiser; 5-electron change in acidic medium.` },
+  { name:`Nernst Equation`, unit:`Electrochemistry`, eq:`Ecell = E°cell − (0.0591/n) log Q`, note:`Relates cell EMF to concentration at 298 K.` },
+];
+
+const QUIZ_BANK = [
+  { unit:`Solutions`, q:`Which colligative property is preferred to determine the molar mass of macromolecules/polymers?`, options:[`Osmotic pressure`,`Elevation in boiling point`,`Depression in freezing point`,`Relative lowering of vapour pressure`], correct:0, explain:`Osmotic pressure gives a measurable value even at very low (biologically realistic) concentrations, unlike ΔTb or ΔTf which are too small to measure for large molecules.` },
+  { unit:`Solutions`, q:`As temperature increases, Henry's law constant (Kₕ) for a gas in a liquid generally:`, options:[`Decreases`,`Increases`,`Remains constant`,`Becomes zero`], correct:1, explain:`Since gas solubility falls as temperature rises, and solubility is inversely related to Kₕ, Kₕ increases with temperature.` },
+  { unit:`Electrochemistry`, q:`For a spontaneous galvanic cell reaction, E°cell must be:`, options:[`Negative`,`Zero`,`Positive`,`Undefined`], correct:2, explain:`A positive E°cell corresponds to a negative ΔG° (ΔG° = −nFE°cell), which is the condition for spontaneity.` },
+  { unit:`Electrochemistry`, q:`Which law relates the molar conductivity of an electrolyte at infinite dilution to its ionic conductivities?`, options:[`Faraday's Law`,`Kohlrausch's Law`,`Raoult's Law`,`Henry's Law`], correct:1, explain:`Kohlrausch's Law of independent migration of ions: Λm° = λ°(cation) + λ°(anion).` },
+  { unit:`Chemical Kinetics`, q:`For a first-order reaction, a plot of log[A] vs time is:`, options:[`A straight line with positive slope`,`A straight line with negative slope`,`A parabola`,`Independent of time`], correct:1, explain:`log[A] = log[A]₀ − kt/2.303, so the slope is −k/2.303 — a straight line with negative slope.` },
+  { unit:`Chemical Kinetics`, q:`Which of the following is NOT affected by a change in temperature?`, options:[`Rate constant`,`Rate of reaction`,`Molecularity`,`Activation energy requirement being met`], correct:2, explain:`Molecularity is a theoretical, fixed whole-number property of an elementary step — it doesn't change with temperature or concentration.` },
+  { unit:`d/f-Block`, q:`Which ion is expected to be colourless in aqueous solution?`, options:[`Ti³⁺`,`V³⁺`,`Sc³⁺`,`Cr³⁺`], correct:2, explain:`Sc³⁺ has a d⁰ configuration — with no d electrons, no d–d transition is possible, so it is colourless.` },
+  { unit:`d/f-Block`, q:`Lanthanoid contraction is primarily caused by:`, options:[`Strong shielding by 4f electrons`,`Poor shielding by 4f electrons`,`Increasing atomic number only`,`Radioactive decay`], correct:1, explain:`4f electrons shield the nuclear charge poorly, so effective nuclear charge rises steadily across the series, pulling in the outer shells.` },
+  { unit:`Coordination Cpds`, q:`The coordination number of Co in [Co(en)₃]³⁺ is:`, options:[`3`,`4`,`6`,`9`], correct:2, explain:`Ethylenediamine (en) is a bidentate ligand — with 3 en molecules, CN = 3 × 2 = 6.` },
+  { unit:`Coordination Cpds`, q:`Which theory explains the colour of coordination compounds using d-orbital splitting?`, options:[`Valence Bond Theory`,`Crystal Field Theory`,`Molecular Orbital Theory`,`Werner's Theory`], correct:1, explain:`CFT explains that d–d transitions between split t2g and eg orbitals absorb visible light, producing colour.` },
+  { unit:`Haloalkanes`, q:`SN1 reactions proceed through which reactive intermediate?`, options:[`Carbanion`,`Carbocation`,`Free radical`,`Carbene`], correct:1, explain:`SN1 is a two-step mechanism where the leaving group departs first to form a carbocation, which the nucleophile then attacks.` },
+  { unit:`Haloalkanes`, q:`Chlorobenzene resists nucleophilic substitution mainly because:`, options:[`Cl is too small`,`Resonance gives partial double-bond character to the C–Cl bond`,`Benzene ring is electron-poor`,`Cl is a poor leaving group only in water`], correct:1, explain:`Delocalisation of the Cl lone pair into the ring strengthens and shortens the C–Cl bond, making it resistant to substitution.` },
+  { unit:`Alcohols/Phenols`, q:`The Lucas test is used to distinguish between:`, options:[`Aldehydes and ketones`,`1°, 2° and 3° alcohols`,`Phenols and alcohols`,`Ethers and esters`], correct:1, explain:`Lucas reagent (conc. HCl + ZnCl₂) reacts fastest with 3° alcohols (instant turbidity), slower with 2°, and needs heat for 1°.` },
+  { unit:`Alcohols/Phenols`, q:`Phenol is more acidic than ethanol because:`, options:[`Phenol has a higher molar mass`,`The phenoxide ion is resonance-stabilised`,`Phenol is aromatic`,`Ethanol is a stronger base`], correct:1, explain:`Negative charge on the phenoxide oxygen delocalises into the ring, stabilising the ion and favouring proton loss.` },
+  { unit:`Aldehydes/Ketones`, q:`Which reagent gives a bright silver-mirror deposit with aldehydes?`, options:[`Fehling's solution`,`Tollens' reagent`,`Schiff's reagent`,`2,4-DNP`], correct:1, explain:`Tollens' reagent (ammoniacal AgNO₃) is reduced by the aldehyde, depositing metallic silver as a mirror.` },
+  { unit:`Aldehydes/Ketones`, q:`The Cannizzaro reaction occurs in aldehydes that:`, options:[`Have an α-hydrogen`,`Lack an α-hydrogen`,`Are aromatic only`,`Are unsaturated`], correct:1, explain:`Without an α-hydrogen, self-oxidation-reduction (disproportionation) occurs instead of aldol condensation.` },
+  { unit:`Amines`, q:`Which test forms a foul-smelling isocyanide, confirming a 1° amine?`, options:[`Hinsberg test`,`Carbylamine test`,`Diazotisation`,`Lucas test`], correct:1, explain:`RNH₂ + CHCl₃ + alcoholic KOH → RNC (isocyanide), a reaction unique to primary amines.` },
+  { unit:`Amines`, q:`Aniline is a weaker base than methylamine because:`, options:[`Aniline has a higher molar mass`,`The nitrogen lone pair delocalises into the benzene ring`,`Aniline is a solid`,`Methylamine is aromatic`], correct:1, explain:`Delocalisation of the lone pair into the ring makes it less available to accept a proton, lowering basicity.` },
+  { unit:`Biomolecules`, q:`Sucrose is classified as a non-reducing sugar because:`, options:[`It has no −OH groups`,`Its glycosidic linkage involves both anomeric carbons`,`It is a polysaccharide`,`It does not dissolve in water`], correct:1, explain:`With both anomeric carbons (of glucose and fructose) tied up in the glycosidic bond, no free aldehyde/ketone group remains to reduce Tollens'/Fehling's reagent.` },
+  { unit:`Biomolecules`, q:`Denaturation of a protein primarily disrupts:`, options:[`Only the primary structure`,`Secondary and tertiary structure, not primary`,`The amino acid sequence`,`Only peptide bonds`], correct:1, explain:`Denaturation breaks the weak interactions (H-bonds etc.) holding secondary/tertiary structure, while the primary sequence of amino acids stays intact.` },
+];
+/* ============================================================
+   STATE
+   ============================================================ */
+let state = { view:'home', id:null, qFilter:'All' };
+let progress = { xp:10, completed:{}, streak:2, lastVisit:null };
+
+const FLASHCARDS = UNITS.flatMap(u => u.formulaSheet.map(f => ({ front:f.f, back:f.m, tag:u.short })));
+
+/* ============================================================
+   SMALL HELPERS
+   ============================================================ */
+function shuffledRange(n){
+  const a = Array.from({length:n}, (_,i)=>i);
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function pad(n){ return String(n).padStart(2,'0'); }
+
+/* ============================================================
+   SECTION RENDERERS (unit-page content blocks)
+   ============================================================ */
+function renderCallout(c){
+  const icon = c.tone==='red' ? '⚠️' : '🎯';
+  return `<div class="callout ${c.tone}"><span class="icon">${icon}</span><div><b>${c.label}:</b> ${c.text}</div></div>`;
+}
+function renderCardItem(item){
+  return `<div class="card">
+    <div class="card-title"><span class="swatch"></span>${item.title}</div>
+    ${item.formula ? `<div class="formula-plate">${item.formula}</div>` : ''}
+    ${item.example ? `<div class="card-example">${item.example}</div>` : ''}
+    ${item.points ? `<ul class="card-points">${item.points.map(p=>`<li>${p}</li>`).join('')}</ul>` : ''}
+  </div>`;
+}
+function renderCards(s){
+  return `<div class="section">
+    <h2 class="section-heading">${s.heading}</h2>
+    <div class="cards-grid">${s.items.map(renderCardItem).join('')}</div>
+    ${s.callout ? renderCallout(s.callout) : ''}
+  </div>`;
+}
+function renderInfo(s){
+  return `<div class="section">
+    <h2 class="section-heading">${s.heading}</h2>
+    <div class="info-block">
+      ${s.groups.map(g=>`<div class="info-group"><div class="info-group-title">${g.title}</div><ul>${g.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>`).join('')}
+      ${s.highlight ? `<div class="formula-plate" style="margin-top:4px;">${s.highlight}</div>` : ''}
+      ${s.callout ? renderCallout(s.callout) : ''}
+    </div>
+  </div>`;
+}
+function renderIndicators(s){
+  return `<div class="section"><div class="indicators">
+    ${s.pairs.map(p=>`<div class="indicator ${p.tone}"><div class="lab">${p.tone==='pos'?'▲':'▼'} ${p.label}</div><div class="arrow">${p.desc}</div></div>`).join('')}
+  </div></div>`;
+}
+function renderCompare(s){
+  return `<div class="section">
+    ${s.heading ? `<h2 class="section-heading">${s.heading}</h2>` : ''}
+    <div class="compare">
+      <div class="compare-col a"><div class="ctitle">${s.colA.title}</div><ul>${s.colA.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+      <div class="compare-col b"><div class="ctitle">${s.colB.title}</div><ul>${s.colB.points.map(p=>`<li>${p}</li>`).join('')}</ul></div>
+    </div>
+    ${s.note ? `<div class="compare-note">${s.note}</div>` : ''}
+  </div>`;
+}
+function renderSection(s){
+  if(s.type==='cards') return renderCards(s);
+  if(s.type==='info') return renderInfo(s);
+  if(s.type==='indicators') return renderIndicators(s);
+  if(s.type==='compare') return renderCompare(s);
+  return '';
+}
+
+/* ============================================================
+   PAGE RENDERERS
+   ============================================================ */
+function renderUnitPage(u){
+  const done = !!progress.completed[u.id];
+  return `
+    <button class="back-btn" onclick="goHome()">← Back</button>
+    <div class="unit-hero">
+      <h1>${u.icon} ${u.name}</h1>
+      <div class="subtitle">${u.subtitle}</div>
+      <div class="unit-meta">
+        <span class="meta-chip marks">${u.marks} Marks</span>
+        <span class="meta-chip">~${u.time} avg. study time</span>
+      </div>
+      <button class="mark-btn ${done?'done':''}" onclick="toggleUnitDone('${u.id}')">${done ? '✓ Marked as reviewed' : '+15 XP · Mark as reviewed'}</button>
+    </div>
+    ${u.sections.map(renderSection).join('')}
+    <hr class="sep"/>
+    <div class="section">
+      <h2 class="section-heading">📄 Important Formula Sheet</h2>
+      <div class="formula-sheet"><div class="formula-sheet-grid">
+        ${u.formulaSheet.map(f=>`<div class="fs-item">${f.f}<span class="meaning">${f.m}</span></div>`).join('')}
+      </div></div>
+    </div>
+    <div class="section">
+      <h2 class="section-heading">🎓 Most Asked Board Questions</h2>
+      <div class="qgrid">
+        ${u.questions.map((q,i)=>`<div class="qcard"><span class="qnum">${pad(i+1)}</span><span class="qtext">${q.q}</span><span class="qlevel ${q.level}">${q.level}</span></div>`).join('')}
+      </div>
+    </div>
+  `;
+}
+
+function renderUnitCard(u){
+  const done = !!progress.completed[u.id];
+  return `<button class="unit-card" onclick="goUnit('${u.id}')">
+    <div class="unit-card-top"><span class="unit-card-icon">${u.icon}</span>${done?'<span class="done-check">✓ done</span>':''}</div>
+    <div class="unit-card-name">${u.name}</div>
+    <div class="unit-card-badges"><span class="meta-chip marks">${u.marks} Marks</span><span class="meta-chip">${u.time}</span></div>
+    <div class="unit-progress-bar"><div class="unit-progress-fill" style="width:${done?100:0}%"></div></div>
+    <div class="unit-card-foot"><span>${u.short}</span><span>${done?'Reviewed':'Start →'}</span></div>
+  </button>`;
+}
+
+function renderHome(){
+  const completedCount = Object.keys(progress.completed).length;
+  const avgProgress = Math.round((completedCount/UNITS.length)*100);
+  return `
+  <div class="hero">
+    <div class="hero-kicker">CBSE 2025–26 · Code 043</div>
+    <h1>🧪 Chemistry Class XII</h1>
+    <p>Ten units, one dashboard — formulas, most-asked board questions and named reactions for every chapter, built for fast exam revision.</p>
+  </div>
+  <div class="stat-row">
+    <div class="stat-card cyan"><div class="n">${progress.xp}</div><div class="l">XP EARNED</div></div>
+    <div class="stat-card yellow"><div class="n">🔥 ${progress.streak}</div><div class="l">DAY STREAK</div></div>
+    <div class="stat-card purple"><div class="n">${avgProgress}%</div><div class="l">SYLLABUS REVIEWED</div></div>
+    <div class="stat-card green"><div class="n">70</div><div class="l">THEORY MARKS</div></div>
+  </div>
+  <div class="section" style="margin-top:0;">
+    <h2 class="section-heading">📚 Units</h2>
+    <div class="unit-grid">${UNITS.map(renderUnitCard).join('')}</div>
+  </div>
+  <div class="section">
+    <h2 class="section-heading">🛠️ Tools</h2>
+    <div class="tool-grid">
+      ${TOOLS.map(t=>`<button class="tool-card" onclick="goTool('${t.id}')"><span class="ic">${t.icon}</span><span class="nm">${t.name}</span><span class="dsc">${t.desc}</span></button>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ---------------- TOOLS ---------------- */
+function toolHeader(icon,title,desc){
+  return `<button class="back-btn" onclick="goHome()">← Back</button>
+  <div class="tool-header"><h1>${icon} ${title}</h1><p>${desc}</p></div>`;
+}
+
+function renderQuickRef(){
+  return toolHeader('📄','Exam Quick Ref','Every formula sheet, grouped by unit — for the last 30 minutes before the exam.') + `
+    <div class="unit-accordion">
+      ${UNITS.map((u,i)=>`
+        <div class="acc-item ${i===0?'open':''}" id="acc-${u.id}">
+          <button class="acc-head" onclick="toggleAcc('acc-${u.id}')"><span>${u.icon} ${u.name} <span style="color:var(--text-low);font-weight:500;">· ${u.marks} marks</span></span><span class="chev">›</span></button>
+          <div class="acc-body"><div class="formula-sheet-grid">
+            ${u.formulaSheet.map(f=>`<div class="fs-item">${f.f}<span class="meaning">${f.m}</span></div>`).join('')}
+          </div></div>
+        </div>`).join('')}
+    </div>`;
+}
+
+function renderImportantQuestions(){
+  const filter = state.qFilter || 'All';
+  const levels = ['All','Easy','Medium','Hard'];
+  const groups = UNITS.map(u=>{
+    const qs = u.questions.filter(q=>filter==='All'||q.level===filter);
+    if(!qs.length) return '';
+    return `<div class="acc-item open" id="iq-${u.id}">
+      <button class="acc-head" onclick="toggleAcc('iq-${u.id}')"><span>${u.icon} ${u.name}</span><span class="chev">›</span></button>
+      <div class="acc-body"><div class="qgrid">
+        ${qs.map((q,qi)=>`<div class="qcard"><span class="qnum">${pad(qi+1)}</span><span class="qtext">${q.q}</span><span class="qlevel ${q.level}">${q.level}</span></div>`).join('')}
+      </div></div>
+    </div>`;
+  }).join('');
+  return toolHeader('📋','Important Questions','Board-style questions from every unit — filter by difficulty.') + `
+    <div class="filter-row">${levels.map(l=>`<button class="filter-chip ${filter===l?'active':''}" onclick="setQFilter('${l}')">${l}</button>`).join('')}</div>
+    <div class="unit-accordion">${groups || `<div class="empty-note">No questions at this difficulty.</div>`}</div>`;
+}
+
+function deckMarkup(frontTag, frontMain, frontSub, backTag, backMain, d, total, kind){
+  return `<div class="deck-wrap">
+    <div class="deck-stage">
+      <div class="flip-card ${d.flipped?'flipped':''}" tabindex="0" role="button" aria-label="Flip card"
+        onclick="flipDeck('${kind}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();flipDeck('${kind}')}">
+        <div class="flip-face flip-front">
+          <div class="flip-tag">${frontTag}</div>
+          <div class="flip-main">${frontMain}</div>
+          ${frontSub ? `<div style="font-family:var(--font-mono);font-size:12px;color:var(--text-mid);">${frontSub}</div>` : ''}
+          <div class="flip-hint">Tap card to flip →</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="flip-tag">${backTag}</div>
+          <div class="flip-main">${backMain}</div>
+          <div class="flip-hint">Tap to flip back</div>
+        </div>
+      </div>
+    </div>
+    <div class="deck-controls">
+      <button class="deck-btn" onclick="deckStep('${kind}',-1)" aria-label="Previous card">‹</button>
+      <span class="deck-count">${d.pos+1} / ${total}</span>
+      <button class="deck-btn" onclick="deckStep('${kind}',1)" aria-label="Next card">›</button>
+      <button class="deck-shuffle" onclick="deckShuffle('${kind}')">🔀 Shuffle</button>
+    </div>
+  </div>`;
+}
+
+function renderFlashcards(){
+  if(!state.flash) state.flash = { order:shuffledRange(FLASHCARDS.length), pos:0, flipped:false };
+  const d = state.flash, item = FLASHCARDS[d.order[d.pos]];
+  return toolHeader('⚡','Flash Cards','Every formula from the syllabus, one card at a time — tap to reveal what it means.') +
+    deckMarkup(item.tag, item.front, null, 'Meaning', item.back, d, FLASHCARDS.length, 'flash');
+}
+
+function renderReactions(){
+  if(!state.react) state.react = { order:shuffledRange(REACTIONS.length), pos:0, flipped:false };
+  const d = state.react, item = REACTIONS[d.order[d.pos]];
+  const back = `<div style="font-family:var(--font-mono);font-size:13px;color:var(--yellow);margin-bottom:9px;line-height:1.6;">${item.eq}</div><div style="font-size:12px;color:var(--text-mid);line-height:1.6;">${item.note}</div>`;
+  return toolHeader('🧠','Reaction Revision','Named reactions from organic & inorganic chemistry — tap to reveal the equation.') +
+    deckMarkup(item.unit, item.name, null, 'Equation', back, d, REACTIONS.length, 'react');
+}
+
+function renderQuiz(){
+  if(!state.quiz) initQuiz();
+  const qz = state.quiz;
+  if(qz.finished){
+    const pct = Math.round((qz.score/QUIZ_BANK.length)*100);
+    const msg = pct>=80 ? `Excellent recall — exam ready! 🎉` : pct>=50 ? `Good progress — revisit the ones you missed.` : `Keep revising — try again after a pass through the formula sheets.`;
+    return toolHeader('🎯','Practice Quiz','20 mixed multiple-choice questions across all 10 units.') + `
+      <div class="quiz-box"><div class="quiz-result">
+        <div class="score">${qz.score}/${QUIZ_BANK.length}</div>
+        <p>${msg}</p>
+        <button class="quiz-restart" onclick="restartQuiz()">↻ Restart Quiz</button>
+      </div></div>`;
+  }
+  const q = QUIZ_BANK[qz.order[qz.pos]];
+  const letters = ['A','B','C','D'];
+  return toolHeader('🎯','Practice Quiz','20 mixed multiple-choice questions across all 10 units.') + `
+    <div class="quiz-box">
+      <div class="quiz-progress"><span>Question ${qz.pos+1} / ${QUIZ_BANK.length}</span><span>Score: ${qz.score}</span></div>
+      <div class="quiz-q">
+        <div class="quiz-unit-tag">${q.unit}</div>
+        <div class="quiz-question">${q.q}</div>
+        <div class="quiz-opts">
+          ${q.options.map((opt,i)=>{
+            let cls = 'quiz-opt';
+            if(qz.answered){ if(i===q.correct) cls+=' correct'; else if(i===qz.selected) cls+=' wrong'; }
+            return `<button class="${cls}" ${qz.answered?'disabled':''} onclick="answerQuiz(${i})"><span class="letter">${letters[i]}</span>${opt}</button>`;
+          }).join('')}
+        </div>
+        ${qz.answered ? `<div class="quiz-explain">💡 ${q.explain}</div><button class="quiz-next" onclick="nextQuiz()">${qz.pos+1<QUIZ_BANK.length?'Next Question →':'See Results →'}</button>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderTool(id){
+  if(id==='quickref') return renderQuickRef();
+  if(id==='important') return renderImportantQuestions();
+  if(id==='flashcards') return renderFlashcards();
+  if(id==='reactions') return renderReactions();
+  if(id==='quiz') return renderQuiz();
+  return `<div class="empty-note">Tool not found.</div>`;
+}
+
+/* ============================================================
+   SIDEBAR / TOPBAR
+   ============================================================ */
+function renderSidebarNav(){
+  const dash = `<li><button class="nav-item ${state.view==='home'?'active':''}" onclick="goHome()"><span class="ic">🏠</span><span class="lbl">Dashboard</span></button></li>`;
+  const units = UNITS.map(u=>`<li><button class="nav-item ${(state.view==='unit'&&state.id===u.id)?'active':''}" onclick="goUnit('${u.id}')">
+      <span class="ic">${u.icon}</span><span class="lbl">${u.name}</span>
+      ${progress.completed[u.id] ? `<span class="dot" title="Reviewed"></span>` : `<span class="badge">${u.time}</span>`}
+    </button></li>`).join('');
+  document.getElementById('nav-units').innerHTML = dash + units;
+  document.getElementById('nav-tools').innerHTML = TOOLS.map(t=>`<li><button class="nav-item ${(state.view==='tool'&&state.id===t.id)?'active':''}" onclick="goTool('${t.id}')">
+      <span class="ic">${t.icon}</span><span class="lbl">${t.name}</span>
+    </button></li>`).join('');
+}
+
+function updateHeaderStats(){
+  document.getElementById('top-xp').textContent = progress.xp;
+  document.getElementById('top-streak').textContent = progress.streak;
+  document.getElementById('sidebar-xp').textContent = progress.xp + ' XP';
+  const pct = Math.min(100, Math.round((Object.keys(progress.completed).length/UNITS.length)*100));
+  document.getElementById('sidebar-fill').style.width = pct + '%';
+}
+
+/* ============================================================
+   ROUTER + EVENT HANDLERS
+   ============================================================ */
+function render(){
+  const root = document.getElementById('view-root');
+  if(state.view==='unit') root.innerHTML = renderUnitPage(UNITS.find(u=>u.id===state.id));
+  else if(state.view==='tool') root.innerHTML = renderTool(state.id);
+  else root.innerHTML = renderHome();
+  renderSidebarNav();
+  updateHeaderStats();
+  window.scrollTo({top:0, behavior:'instant'});
+  closeSidebarMobile();
+}
+function goHome(){ state.view='home'; state.id=null; render(); }
+function goUnit(id){ state.view='unit'; state.id=id; render(); }
+function goTool(id){ state.view='tool'; state.id=id; render(); }
+function toggleAcc(elId){ const el=document.getElementById(elId); if(el) el.classList.toggle('open'); }
+function setQFilter(l){ state.qFilter=l; render(); }
+
+function toggleUnitDone(id){
+  if(progress.completed[id]){ delete progress.completed[id]; progress.xp = Math.max(0, progress.xp-15); }
+  else { progress.completed[id]=true; progress.xp += 15; }
+  saveProgress(); render();
+}
+
+function getDeck(kind){ return kind==='flash' ? state.flash : state.react; }
+function flipDeck(kind){ const d=getDeck(kind); d.flipped=!d.flipped; render(); }
+function deckStep(kind,dir){
+  const d=getDeck(kind); const total = kind==='flash'?FLASHCARDS.length:REACTIONS.length;
+  d.pos = (d.pos+dir+total)%total; d.flipped=false; render();
+}
+function deckShuffle(kind){
+  const total = kind==='flash'?FLASHCARDS.length:REACTIONS.length;
+  const d = { order:shuffledRange(total), pos:0, flipped:false };
+  if(kind==='flash') state.flash=d; else state.react=d;
+  render();
+}
+
+function initQuiz(){ state.quiz = { order:shuffledRange(QUIZ_BANK.length), pos:0, score:0, answered:false, selected:null, finished:false }; }
+function answerQuiz(i){
+  const qz = state.quiz; if(qz.answered) return;
+  qz.answered=true; qz.selected=i;
+  const q = QUIZ_BANK[qz.order[qz.pos]];
+  if(i===q.correct){ qz.score++; progress.xp+=5; saveProgress(); }
+  render();
+}
+function nextQuiz(){
+  const qz = state.quiz;
+  if(qz.pos+1<QUIZ_BANK.length){ qz.pos++; qz.answered=false; qz.selected=null; }
+  else { qz.finished=true; }
+  render();
+}
+function restartQuiz(){ initQuiz(); render(); }
+
+function openSidebarMobile(){ document.getElementById('sidebar').classList.add('open'); document.getElementById('scrim').classList.add('show'); }
+function closeSidebarMobile(){
+  if(window.innerWidth>900) return;
+  document.getElementById('sidebar').classList.remove('open'); document.getElementById('scrim').classList.remove('show');
+}
+
+/* ============================================================
+   PERSISTENCE (window.storage — personal, per-user)
+   ============================================================ */
+async function loadProgress(){
+  try{
+    const res = await window.storage.get('chem12-progress-v1', false);
+    if(res && res.value){
+      const saved = JSON.parse(res.value);
+      progress = Object.assign(progress, saved);
+    }
+  }catch(e){ /* first visit — keep defaults */ }
+  const today = new Date().toISOString().slice(0,10);
+  if(progress.lastVisit !== today){
+    const yesterday = new Date(Date.now()-86400000).toISOString().slice(0,10);
+    progress.streak = (progress.lastVisit===yesterday) ? (progress.streak||0)+1 : (progress.lastVisit ? 1 : progress.streak);
+    progress.lastVisit = today;
+  }
+  saveProgress();
+}
+async function saveProgress(){
+  try{ await window.storage.set('chem12-progress-v1', JSON.stringify(progress), false); }catch(e){ console.warn('Progress could not be saved this session.', e); }
+}
+async function resetProgress(){
+  if(!confirm('Reset all XP, streak and reviewed units? This cannot be undone.')) return;
+  progress = { xp:10, completed:{}, streak:1, lastVisit:new Date().toISOString().slice(0,10) };
+  await saveProgress();
+  render();
+}
+/* ============================================================
+   BOOT
+   ============================================================ */
+async function boot(){
+  document.getElementById('view-root').innerHTML = `<div class="empty-note">Loading your progress…</div>`;
+  await loadProgress();
+  render();
+  document.getElementById('hamburger').addEventListener('click', openSidebarMobile);
+  document.getElementById('scrim').addEventListener('click', closeSidebarMobile);
+  const resetBtn = document.getElementById('reset-progress');
+  if(resetBtn) resetBtn.addEventListener('click', resetProgress);
+}
+boot();
+</script>
+</body>
+</html>
